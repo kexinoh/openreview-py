@@ -88,6 +88,20 @@ for profile in profiles_by_relation:
     print(f"Profile ID: {profile.id}")
 
 # ============================================
+# 方法 8: 通过组（Group）搜索（GET 请求）
+# ============================================
+print("\n=== 通过组搜索 ===")
+# 搜索指定组中的所有 profiles
+# 例如：搜索 ICLR 2026 会议中某个 submission 的 reviewer 组
+group_id = 'ICLR.cc/2026/Conference/Submission153/Reviewer_uwv1'
+profiles_by_group = client.search_profiles(group=group_id)
+# 返回: list[Profile]
+# 返回该组中的所有成员 profiles
+print(f"组 {group_id} 中有 {len(profiles_by_group)} 个成员")
+for profile in profiles_by_group:
+    print(f"Profile ID: {profile.id}")
+
+# ============================================
 # 实际使用示例
 # ============================================
 
@@ -111,6 +125,12 @@ def search_users_by_name(name):
     profiles = client.search_profiles(fullname=name, use_ES=True)
     return profiles
 
+# 示例 4: 获取组中的所有成员 profiles
+def get_group_profiles(group_id):
+    """通过组 ID 获取该组中的所有成员 profiles"""
+    profiles = client.search_profiles(group=group_id)
+    return profiles
+
 # 使用示例
 if __name__ == '__main__':
     # 注意：这些示例需要有效的 OpenReview 账户和数据
@@ -125,5 +145,10 @@ if __name__ == '__main__':
     # user_ids = ['~User1', '~User2']
     # profiles_dict = find_users_by_ids(user_ids)
     # print(f"找到 {len(profiles_dict)} 个用户")
+    
+    # 示例：获取组中的 profiles
+    # group_id = 'ICLR.cc/2026/Conference/Submission153/Reviewer_uwv1'
+    # profiles = get_group_profiles(group_id)
+    # print(f"组中有 {len(profiles)} 个成员")
     
     pass

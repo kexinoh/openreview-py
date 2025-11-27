@@ -518,7 +518,7 @@ class OpenReviewClient(object):
         response = self.__handle_response(response)
         return [Profile.from_json(p) for p in response.json()['profiles']]
     
-    def search_profiles(self, confirmedEmails = None, emails = None, ids = None, term = None, first = None, middle = None, last = None, fullname=None, relation=None, use_ES = False):
+    def search_profiles(self, confirmedEmails = None, emails = None, ids = None, term = None, first = None, middle = None, last = None, fullname=None, relation=None, group=None, use_ES = False):
         """
         Gets a list of profiles using either their ids or corresponding emails
 
@@ -536,6 +536,8 @@ class OpenReviewClient(object):
         :type middle: str, optional
         :param last: Last name of user
         :type last: str, optional
+        :param group: Group ID to search for profiles in that group
+        :type group: str, optional
 
         :return: List of profiles, if emails is present then a dictionary of { emails: profiles } is returned. If confirmedEmails is present then a dictionary of { confirmedEmails: profile } is returned
         :rtype: list[Profile]
@@ -607,6 +609,11 @@ class OpenReviewClient(object):
 
         if relation:
             response = self.session.get(self.profiles_url, params = {'relation': relation }, headers = self.headers)
+            response = self.__handle_response(response)
+            return [Profile.from_json(p) for p in response.json()['profiles']]
+
+        if group:
+            response = self.session.get(self.profiles_search_url, params = {'group': group}, headers = self.headers)
             response = self.__handle_response(response)
             return [Profile.from_json(p) for p in response.json()['profiles']]
         
